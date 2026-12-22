@@ -12,13 +12,18 @@ const ProcessFlow = ({ title, steps }) => {
   const inView = useInView(ref, { once: true, amount: 0.5 });
   const reduced = useReducedMotion();
   const [done, setDone] = useState(0);
-  const shown = reduced ? steps.length : done;
 
   useEffect(() => {
-    if (!inView || done >= steps.length) return;
+    if (done >= steps.length) return;
+    // Set after mount, so the first render matches the server.
+    if (reduced) {
+      setDone(steps.length);
+      return;
+    }
+    if (!inView) return;
     const timer = setTimeout(() => setDone((n) => n + 1), 450);
     return () => clearTimeout(timer);
-  }, [inView, done, steps.length]);
+  }, [inView, reduced, done, steps.length]);
 
   return (
     <figure ref={ref} className="card p-6 md:p-8">
@@ -34,7 +39,7 @@ const ProcessFlow = ({ title, steps }) => {
                 aria-hidden
                 className={cn(
                   "absolute bottom-0 left-5 top-10 w-px transition-colors duration-500 sm:bottom-auto sm:left-10 sm:right-0 sm:top-5 sm:h-px sm:w-auto",
-                  i < shown - 1 ? "bg-accent" : "bg-white/15"
+                  i < done - 1 ? "bg-accent" : "bg-white/15"
                 )}
               />
             )}
@@ -42,10 +47,10 @@ const ProcessFlow = ({ title, steps }) => {
               aria-hidden
               className={cn(
                 "relative flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full border font-mono text-sm transition-colors duration-500",
-                i < shown ? "border-accent bg-accent text-primary" : "border-white/20 bg-surface-2 text-white/70"
+                i < done ? "border-accent bg-accent text-primary" : "border-white/20 bg-surface-2 text-white/70"
               )}
             >
-              {i < shown ? <BsCheckLg /> : i + 1}
+              {i < done ? <BsCheckLg /> : i + 1}
             </span>
             <span className="text-sm font-medium leading-snug text-white">{step}</span>
           </li>

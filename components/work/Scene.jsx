@@ -100,6 +100,34 @@ const scenes = {
       </Text>
     </>
   ),
+  "order-fulfilment": (
+    <>
+      <Node x={28} y={92} w={112} h={56} label="New order" fill={C.accent} color="#0b0c10" stroke={C.accent} />
+      <Flow d="M150 120H186" />
+      <rect x="214" y="40" width="76" height="52" rx="5" fill={C.panel2} stroke="#3a3c49" />
+      <rect x="196" y="84" width="112" height="56" rx="10" fill={C.panel} stroke={C.accent} strokeWidth="2" />
+      <circle cx="290" cy="100" r="4" fill={C.ok} />
+      <g className="sc-float">
+        <rect x="214" y="124" width="76" height="72" rx="5" fill={C.text} />
+        {[140, 153, 166, 179].map((y, i) => (
+          <path key={y} d={`M226 ${y}h${[52, 40, 48, 28][i]}`} stroke={C.accent} strokeWidth="4" strokeLinecap="round" />
+        ))}
+      </g>
+      <Flow d="M318 112H350" />
+      <rect x="360" y="66" width="92" height="108" rx="12" fill={C.panel} stroke="#3a3c49" />
+      <path
+        d="M378 82h16v16h-16zM418 82h16v16h-16zM378 122h16v16h-16zM402 86h8v8h-8zM402 102h8v8h-8zM418 106h8v8h-8zM402 122h8v16h-8zM418 122h16v6h-16zM426 132h8v6h-8z"
+        fill={C.soft}
+      />
+      <Text x="406" y="161" size={12}>
+        Video card
+      </Text>
+      <Text x="252" y="220" fill={C.muted} size={12}>
+        Packing slip
+      </Text>
+      <Tick x={452} y={66} />
+    </>
+  ),
   "malware-scanning": (
     <>
       <rect x="84" y="32" width="312" height="176" rx="14" fill={C.panel} stroke="#3a3c49" />
@@ -259,6 +287,7 @@ const scenes = {
 const descriptions = {
   "store-migration": "12,965 orders moving from the old host to the new one",
   "store-integrations": "One store connected to stock, courier, CRM and retail partner systems",
+  "order-fulfilment": "A new order prints its packing slip, with a gift card carrying a video message QR code",
   "malware-scanning": "A scan passing over files, with infected ones removed",
   "headless-storefront": "An order is confirmed at once while PDFs, CRM and stock run in the background",
   "subscription-store": "Category page JavaScript cut from 1.9 MB to 660 KB, 65 percent less",
