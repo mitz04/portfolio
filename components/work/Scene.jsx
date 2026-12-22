@@ -84,6 +84,31 @@ const scenes = {
       <Tick x={438} y={62} />
     </>
   ),
+  "checkout-redesign": (
+    <>
+      <rect x="172" y="16" width="136" height="208" rx="18" fill={C.panel} stroke={C.accent} strokeWidth="2" />
+      <path d="M222 28h36" stroke="#565866" strokeWidth="4" strokeLinecap="round" />
+      {["Details", "Recipient", "Delivery", "Message"].map((label, i) => (
+        <g key={label}>
+          <rect x="184" y={42 + i * 34} width="112" height="27" rx="7" fill={C.panel2} />
+          <Text x="196" y={60 + i * 34} textAnchor="start" size={12}>
+            {label}
+          </Text>
+          <g className="sc-step" style={{ animationDelay: `${i * 0.7}s` }}>
+            <Tick x={282} y={55.5 + i * 34} r={8} />
+          </g>
+        </g>
+      ))}
+      <rect x="184" y="181" width="112" height="30" rx="15" fill={C.accent} />
+      <Text x="240" y="200.5" fill="#0b0c10" weight={700}>
+        Pay
+      </Text>
+      <Flow d="M124 120H162" />
+      <Flow d="M318 120H356" />
+      <Node x={28} y={98} w={90} h={44} label="Gift" />
+      <Node x={362} y={98} w={90} h={44} label="Card" />
+    </>
+  ),
   "store-integrations": (
     <>
       <Flow d="M196 104C160 104 170 62 138 62" />
@@ -98,6 +123,31 @@ const scenes = {
       <Text x="240" y="125" fill="#0b0c10" weight={700} size={15}>
         Store
       </Text>
+    </>
+  ),
+  "store-pages": (
+    <>
+      {["Checkout", "Account", "Content"].map((label, i) => (
+        <g key={label} className="sc-float" style={{ animationDelay: `${i * 0.6}s` }}>
+          <rect x={30 + i * 146} y="48" width="128" height="124" rx="10" fill={C.panel} stroke={i === 1 ? C.accent : "#3a3c49"} />
+          <path d={`M${30 + i * 146} 68h128`} stroke="#3a3c49" />
+          {[0, 1, 2].map((dot) => (
+            <circle key={dot} cx={42 + i * 146 + dot * 10} cy="58" r="2.5" fill={C.muted} />
+          ))}
+          <rect x={42 + i * 146} y="80" width="104" height="24" rx="5" fill={C.accent} fillOpacity={i === 1 ? 1 : 0.35} />
+          <path
+            d={`M${44 + i * 146} 118h84M${44 + i * 146} 134h${[60, 92, 74][i]}M${44 + i * 146} 150h${[88, 56, 96][i]}`}
+            stroke="#565866"
+            strokeWidth="5"
+            strokeLinecap="round"
+          />
+        </g>
+      ))}
+      {["Checkout", "Account", "Content"].map((label, i) => (
+        <Text key={label} x={94 + i * 146} y="202" fill={C.muted}>
+          {label}
+        </Text>
+      ))}
     </>
   ),
   "order-fulfilment": (
@@ -157,6 +207,31 @@ const scenes = {
         <rect x="84" y="36" width="312" height="26" fill={C.accent} fillOpacity="0.14" />
         <path d="M76 62H404" stroke={C.accent} strokeWidth="2.5" strokeLinecap="round" />
       </g>
+    </>
+  ),
+  "card-payments": (
+    <>
+      <g className="sc-float">
+        <rect x="36" y="70" width="150" height="96" rx="12" fill={C.accent} />
+        <rect x="36" y="88" width="150" height="18" fill="#0b0c10" fillOpacity="0.55" />
+        <path d="M52 128h54M52 144h32" stroke="#0b0c10" strokeWidth="6" strokeLinecap="round" />
+      </g>
+      <Tick x={186} y={70} />
+      <Text x="226" y="62" textAnchor="start" fill={C.muted}>
+        Time to place an order
+      </Text>
+      <rect x="226" y="78" width="218" height="38" rx="9" fill={C.panel2} />
+      <Text x="240" y="102" textAnchor="start" weight={600} size={14}>
+        9.2s with the plugin
+      </Text>
+      <rect x="226" y="128" width="218" height="38" rx="9" fill={C.panel} />
+      <rect className="sc-grow" x="226" y="128" width="73" height="38" rx="9" fill={C.accent} />
+      <Text x="240" y="152" textAnchor="start" fill="#0b0c10" weight={700} size={14}>
+        3.1s
+      </Text>
+      <Text x="312" y="152" textAnchor="start" fill={C.soft} weight={600} size={14}>
+        without it
+      </Text>
     </>
   ),
   "headless-storefront": (
@@ -286,6 +361,9 @@ const scenes = {
 
 const descriptions = {
   "store-migration": "12,965 orders moving from the old host to the new one",
+  "checkout-redesign": "A phone checkout with details, recipient, delivery and message steps, then a pay button",
+  "store-pages": "Checkout, account and content pages in matching designs",
+  "card-payments": "Placing an order took 9.2 seconds with one plugin on and 3.1 seconds with it off",
   "store-integrations": "One store connected to stock, courier, CRM and retail partner systems",
   "order-fulfilment": "A new order prints its packing slip, with a gift card carrying a video message QR code",
   "malware-scanning": "A scan passing over files, with infected ones removed",
