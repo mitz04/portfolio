@@ -1,5 +1,16 @@
 import Image from "next/image";
-import { FiCreditCard, FiDatabase, FiEdit3, FiFileText, FiGlobe, FiSearch } from "react-icons/fi";
+import {
+  FiCreditCard,
+  FiDatabase,
+  FiEdit3,
+  FiFileText,
+  FiGlobe,
+  FiPercent,
+  FiSearch,
+  FiShield,
+  FiSun,
+  FiUserX,
+} from "react-icons/fi";
 
 import CTA from "@/components/shared/CTA";
 import Section from "@/components/shared/Section";
@@ -28,13 +39,18 @@ const cards = caseStudies.map(({ slug, category, client, year, title, summary })
   summary,
 }));
 
+// Newest first.
 const smallerJobs = [
   { id: "catalogue-ops", icon: FiDatabase },
   { id: "static-pages", icon: FiFileText },
   { id: "checkout-rebuilds", icon: FiCreditCard },
+  { id: "structured-data", icon: FiSearch },
+  { id: "security-updates", icon: FiShield },
   { id: "store-merge", icon: FiGlobe },
   { id: "blog-merge", icon: FiEdit3 },
-  { id: "structured-data", icon: FiSearch },
+  { id: "stockist-invoices", icon: FiPercent },
+  { id: "fraud-protection", icon: FiUserX },
+  { id: "garden-refresh", icon: FiSun },
 ].map((job) => ({ ...job, ...alsoDelivered.find(({ id }) => id === job.id) }));
 
 const Work = () => (
@@ -93,7 +109,7 @@ const Work = () => (
     <Section variant="surface">
       <SectionHeading
         title="How the work has grown"
-        subtitle="2,500+ code commits since 2023, across themes, plugins and storefronts."
+        subtitle="Tasks completed at Blaze Commerce each year, with 2,500+ code commits since 2023."
         className="mb-14"
       />
       <Journey />
