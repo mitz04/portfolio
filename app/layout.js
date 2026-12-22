@@ -5,6 +5,8 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Noise } from "@/components/shared/Decorations";
+import JsonLd from "@/components/shared/JsonLd";
+import { site, siteUrl } from "@/lib/site";
 // Page-switch transitions disabled per request — kept for easy re-enable:
 // import PageTransition from "@/components/PageTransition";
 // import StairTransition from "@/components/StairTransition";
@@ -37,24 +39,33 @@ const jetbrainsMono = localFont({
 });
 
 export const metadata = {
-  title: "Mitz Mia Castillo — Web & WordPress Developer",
-  description:
-    "Portfolio of Mitz Mia Castillo, a Web Developer and WordPress Full-Stack Developer based in Davao City, Philippines. Specializing in custom WordPress development, WooCommerce solutions, and website optimization.",
-  keywords: [
-    "Mitz Mia Castillo",
-    "WordPress Developer",
-    "Web Developer",
-    "WooCommerce Developer",
-    "Davao City",
-    "Freelance Developer",
-  ],
-  authors: [{ name: "Mitz Mia Castillo" }],
-  openGraph: {
-    title: "Mitz Mia Castillo — Web & WordPress Developer",
-    description:
-      "Web Developer & WordPress Full-Stack Developer building custom, high-performance websites and WooCommerce stores.",
-    type: "website",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: `${site.name} | ${site.role}`,
+    template: `%s | ${site.name}`,
   },
+  description: site.description,
+  authors: [{ name: site.name }],
+  openGraph: {
+    title: `${site.name} | ${site.role}`,
+    description: site.description,
+    siteName: site.name,
+    type: "website",
+    images: ["/opengraph-image.png"],
+  },
+  twitter: { card: "summary_large_image" },
+};
+
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  jobTitle: site.role,
+  description: site.description,
+  url: siteUrl,
+  email: `mailto:${site.email}`,
+  address: { "@type": "PostalAddress", addressLocality: "Davao City", addressCountry: "PH" },
+  sameAs: [site.github, site.linkedin],
 };
 
 export default function RootLayout({ children }) {
@@ -74,6 +85,7 @@ export default function RootLayout({ children }) {
         {/* Subtle film-grain texture over the whole page */}
         <Noise />
 
+        <JsonLd data={personSchema} />
         <Header />
         {/* <StairTransition /> */}
 

@@ -5,9 +5,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CiMenuFries } from "react-icons/ci";
 
-import { Sheet, SheetContent, SheetTrigger } from "./ui/sheet";
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "./ui/sheet";
 import Social from "./Social";
-import { navLinks } from "@/lib/nav";
+import { isActivePath, navLinks } from "@/lib/nav";
 
 // Mobile menu shares the same link source as the desktop nav, plus Contact.
 const links = [...navLinks, { name: "contact", path: "/contact" }];
@@ -25,7 +25,8 @@ const MobileNav = () => {
         <CiMenuFries className="text-3xl" />
       </SheetTrigger>
 
-      <SheetContent className="flex flex-col border-l border-line bg-primary">
+      <SheetContent aria-describedby={undefined} className="flex flex-col border-l border-line bg-primary">
+        <SheetTitle className="sr-only">Menu</SheetTitle>
         {/* Logo */}
         <div className="mb-16 mt-12 text-center">
           <Link href="/" onClick={() => setOpen(false)}>
@@ -38,7 +39,7 @@ const MobileNav = () => {
         {/* Nav */}
         <nav className="flex flex-col items-center gap-6">
           {links.map((link) => {
-            const isActive = link.path === pathname;
+            const isActive = isActivePath(link.path, pathname);
             return (
               <Link
                 key={link.path}

@@ -32,16 +32,14 @@ const CTA = ({ title, description, primary, secondary }) => {
           </p>
           <div className="mt-2 flex flex-col items-center gap-4 sm:flex-row">
             {primary && (
-              <Link href={primary.href}>
-                <Button size="lg">{primary.label}</Button>
-              </Link>
+              <Button asChild size="lg">
+                <Link href={primary.href}>{primary.label}</Link>
+              </Button>
             )}
             {secondary && (
-              <Link href={secondary.href}>
-                <Button variant="outline" size="lg">
-                  {secondary.label}
-                </Button>
-              </Link>
+              <Button asChild variant="outline" size="lg">
+                <Link href={secondary.href}>{secondary.label}</Link>
+              </Button>
             )}
           </div>
         </Reveal>
