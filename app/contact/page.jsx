@@ -1,105 +1,58 @@
-"use client";
+import { BsArrowUpRight } from "react-icons/bs";
+import { FaEnvelope, FaMapMarkerAlt, FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
 
-import { motion } from "framer-motion";
-import { FaPhoneAlt, FaEnvelope, FaMapMarkerAlt } from "react-icons/fa";
+import Section from "@/components/shared/Section";
+import { pageMetadata, site } from "@/lib/site";
 
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectLabel,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import Reveal from "@/components/shared/Reveal";
+export const metadata = pageMetadata({
+  title: "Contact",
+  description: "Email, call or WhatsApp Mitz Mia Castillo about a full-time role, a freelance project or a store problem.",
+  path: "/contact",
+});
 
-// ---- Content (unchanged) ----------------------------------------------------
-const info = [
-  { icon: <FaPhoneAlt />, title: "WhatsApp", info: "+63 9483 474 194" },
-  { icon: <FaEnvelope />, title: "Email", info: "cmitzmia@gmail.com" },
-  { icon: <FaMapMarkerAlt />, title: "Address", info: "Davao City, Philippines" },
+const channels = [
+  { icon: FaEnvelope, title: "Email", value: site.email, href: `mailto:${site.email}` },
+  { icon: FaPhoneAlt, title: "Phone", value: site.phone, href: site.phoneHref },
+  { icon: FaWhatsapp, title: "WhatsApp", value: site.phone, href: `https://wa.me/${site.whatsapp}` },
 ];
 
-const Contact = () => {
-  return (
-    <section className="section pt-28">
-      <div className="container">
-        <div className="flex flex-col gap-12 xl:flex-row xl:gap-16">
-          {/* Form */}
-          <Reveal as="div" className="order-2 xl:order-none xl:w-[55%]">
-            {/* FIX: original had typos `roundex-xl` (→ rounded-2xl) and a stray
-                hardcoded surface color; now uses the design-system card. */}
-            <form className="card flex flex-col gap-6 p-8 md:p-10">
-              <div className="space-y-3">
-                <span className="eyebrow">Contact</span>
-                <h2 className="h2 text-white">
-                  Let`s work <span className="text-accent">together</span>
-                </h2>
-                <p className="text-white/60">
-                  Need a Wordpress Developer / Web Developer to work with? You can send me an
-                  Email using the email provided(form below is on progress). Have a nice day!
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-                <Input type="text" placeholder="Firstname" aria-label="Firstname" />
-                <Input type="text" placeholder="Lastname" aria-label="Lastname" />
-                <Input type="email" placeholder="Email Address" aria-label="Email Address" />
-                <Input type="tel" placeholder="Phone Number" aria-label="Phone Number" />
-              </div>
-
-              <Select>
-                <SelectTrigger aria-label="Select a service">
-                  <SelectValue placeholder="Select a service" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectGroup>
-                    <SelectLabel>Select a service</SelectLabel>
-                    <SelectItem value="web-development">Web Development</SelectItem>
-                    <SelectItem value="web-design">Web Design</SelectItem>
-                    <SelectItem value="seo">SEO</SelectItem>
-                  </SelectGroup>
-                </SelectContent>
-              </Select>
-
-              <Textarea
-                className="h-[200px]"
-                placeholder="Type your message here."
-                aria-label="Message"
-              />
-
-              {/* FIX: original `max-2-40` was a typo and did nothing. */}
-              <Button size="md" className="w-full sm:w-fit sm:px-10">
-                Send Message
-              </Button>
-            </form>
-          </Reveal>
-
-          {/* Info */}
-          <Reveal as="div" delay={0.1} className="order-1 flex flex-1 items-center xl:order-none">
-            <ul className="flex w-full flex-col gap-6">
-              {info.map((item) => (
-                <li key={item.title} className="card card-interactive flex items-center gap-6 p-6">
-                  <div className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-xl bg-accent/10 text-2xl text-accent">
-                    {item.icon}
-                  </div>
-                  <div>
-                    {/* FIX: original `text-white-60` was invalid (→ text-white/50). */}
-                    <p className="text-sm text-white/50">{item.title}</p>
-                    <h3 className="text-lg text-white">{item.info}</h3>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        </div>
+const Contact = () => (
+  <Section variant="accent" className="lg:py-32">
+    <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      <div>
+        <h1 className="h1">
+          Let&apos;s work <span className="text-accent">together</span>
+        </h1>
+        <p className="mt-5 max-w-lg text-lg leading-relaxed text-white/75">
+          I am open to full-time roles and freelance projects. For a store problem, send the link and
+          what you are seeing, but please leave out passwords.
+        </p>
+        <p className="mt-6 flex items-center gap-3 text-white/75">
+          <FaMapMarkerAlt aria-hidden className="text-accent" />
+          {site.location}
+        </p>
       </div>
-    </section>
-  );
-};
+      <ul className="flex flex-col gap-5">
+        {channels.map(({ icon: Icon, title, value, href }) => (
+          <li key={title}>
+            <a href={href} className="card card-interactive group flex items-center gap-5 p-5 md:p-6">
+              <span
+                aria-hidden
+                className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-xl bg-accent/10 text-2xl text-accent transition-colors group-hover:bg-accent group-hover:text-primary"
+              >
+                <Icon />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm text-white/70">{title}</span>
+                <span className="block break-words text-lg font-semibold text-white">{value}</span>
+              </span>
+              <BsArrowUpRight aria-hidden className="flex-shrink-0 text-accent" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </Section>
+);
 
 export default Contact;

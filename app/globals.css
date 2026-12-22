@@ -148,3 +148,54 @@
     -webkit-text-stroke: 1px #8488f0;
   }
 }
+
+/* ============================================================
+   SCENES (components/work/Scene.jsx)
+   Each base state is the finished picture, so nothing is lost when
+   motion is reduced.
+   ============================================================ */
+.sc-flow {
+  stroke-dasharray: 2 9;
+  animation: sc-flow 1.4s linear infinite;
+}
+.sc-scan {
+  animation: sc-scan 4.5s ease-in-out infinite alternate;
+}
+.sc-pulse {
+  animation: sc-pulse 2.4s ease-in-out infinite;
+}
+.sc-float {
+  animation: sc-float 4.5s ease-in-out infinite;
+}
+.sc-grow {
+  transform-box: fill-box;
+  transform-origin: left;
+  animation: sc-grow 5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+.sc-step {
+  animation: sc-step 5s ease-out infinite;
+}
+@keyframes sc-flow {
+  to { stroke-dashoffset: -44; }
+}
+@keyframes sc-scan {
+  to { transform: translateY(142px); }
+}
+@keyframes sc-pulse {
+  50% { opacity: 0.55; }
+}
+@keyframes sc-float {
+  50% { transform: translateY(-6px); }
+}
+@keyframes sc-grow {
+  0% { transform: scaleX(2.88); }
+  30%, 100% { transform: scaleX(1); }
+}
+@keyframes sc-step {
+  0%, 4% { opacity: 0; }
+  12%, 88% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [class^="sc-"] { animation: none !important; }
+}
