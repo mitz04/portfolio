@@ -15,7 +15,7 @@ const CaseGrid = ({ studies }) => {
   return (
     <>
       <FilterChips label="Filter case studies" options={options} active={active} onChange={setActive} className="mb-10" />
-      <ul className="grid gap-6 md:grid-cols-2 lg:gap-8">
+      <ul className="grid gap-6 md:grid-cols-2 xl:grid-cols-3 xl:gap-8">
         <AnimatePresence mode="popLayout" initial={false}>
           {visible.map((study) => (
             <motion.li

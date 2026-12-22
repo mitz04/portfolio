@@ -112,7 +112,7 @@ const Services = () => (
 
     <Section>
       <SectionHeading title="Smaller jobs" subtitle="One-off fixes are welcome too." className="mb-10" />
-      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
         {smallJobs.map((job, i) => {
           const Icon = smallJobIcons[i];
           return (
