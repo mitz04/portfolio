@@ -19,28 +19,28 @@ const Footer = () => {
                 Mitz<span className="text-accent">.</span>
               </span>
             </Link>
-            <p className="max-w-xs text-sm leading-relaxed text-white/50">
-              Web Developer &amp; WordPress Full-Stack Developer building clean,
+            <p className="max-w-xs text-sm leading-relaxed text-white/65">
+              WordPress &amp; WooCommerce Developer building clean,
               high-performance websites and WooCommerce stores.
             </p>
             <Social
               containerStyles="flex items-center gap-3 pt-2"
-              iconStyles="flex h-10 w-10 items-center justify-center rounded-full border border-line text-white/60 transition-all hover:border-accent hover:text-accent"
+              iconStyles="flex h-10 w-10 items-center justify-center rounded-full border border-line text-white/70 transition-all hover:border-accent hover:text-accent"
             />
           </div>
 
           {/* Nav */}
           <div className="space-y-4">
-            <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-white/40">
+            <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-white/65">
               Navigate
-            </h3>
+            </h2>
             <ul className="space-y-3">
               {[...navLinks, { name: "contact", path: "/contact" }].map(
                 (link) => (
                   <li key={link.path}>
                     <Link
                       href={link.path}
-                      className="text-sm capitalize text-white/60 transition-colors hover:text-accent"
+                      className="text-sm capitalize text-white/70 transition-colors hover:text-accent"
                     >
                       {link.name}
                     </Link>
@@ -52,10 +52,10 @@ const Footer = () => {
 
           {/* Contact */}
           <div className="space-y-4">
-            <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-white/40">
+            <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-white/65">
               Get in touch
-            </h3>
-            <ul className="space-y-3 text-sm text-white/60">
+            </h2>
+            <ul className="space-y-3 text-sm text-white/70">
               <li>
                 <a
                   href="mailto:cmitzmia@gmail.com"
@@ -73,7 +73,7 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="mt-12 border-t border-line pt-6 text-center text-xs text-white/40">
+        <div className="mt-12 border-t border-line pt-6 text-center text-xs text-white/65">
           © {year} Mitz Mia Castillo. All rights reserved.
         </div>
       </div>

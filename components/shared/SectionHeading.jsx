@@ -19,6 +19,7 @@ const SectionHeading = ({
   subtitle,
   icon,
   centered = true,
+  as: Heading = "h2",
   className = "",
 }) => {
   return (
@@ -35,9 +36,9 @@ const SectionHeading = ({
           {eyebrow}
         </span>
       )}
-      {title && <h2 className="h2">{title}</h2>}
+      {title && <Heading className="h2">{title}</Heading>}
       {subtitle && (
-        <p className="text-base leading-relaxed text-white/60 md:text-lg">
+        <p className="text-base leading-relaxed text-white/70 md:text-lg">
           {subtitle}
         </p>
       )}

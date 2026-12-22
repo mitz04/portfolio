@@ -96,15 +96,15 @@ const Home = () => {
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
                 </span>
-                Available for freelance work
+                Open to full-time and freelance work
               </span>
 
-              <span className="eyebrow justify-center lg:justify-start">
-                Web Developer | WordPress Full-Stack Developer
+              <span className="eyebrow flex justify-center lg:justify-start">
+                WordPress &amp; WooCommerce Developer
               </span>
 
               <h1 className="h1 mt-5">
-                Hello I`m <br />
+                Hello, I&apos;m <br />
                 <span className="relative text-accent">
                   Mitz Mia Castillo
                   <motion.span
@@ -196,7 +196,7 @@ const Home = () => {
               <TooltipProvider delayDuration={100}>
                 <Tooltip>
                   <TooltipTrigger className="card card-interactive group flex h-[120px] w-full flex-col items-center justify-center gap-2 focus-visible:ring-2 focus-visible:ring-accent/70">
-                    <span className="text-4xl text-white/80 transition-colors duration-300 group-hover:text-accent">
+                    <span aria-hidden className="text-4xl text-white/80 transition-colors duration-300 group-hover:text-accent">
                       {skill.icon}
                     </span>
                     <span className="px-2 text-center font-mono text-xs capitalize text-white/50 transition-colors duration-300 group-hover:text-white">
@@ -216,7 +216,7 @@ const Home = () => {
       {/* ===================== CTA ===================== */}
       <CTA
         title="Ready to bring your ideas to life?"
-        description="Let`s collaborate and create something amazing together. I`m always excited to work on new projects and challenges."
+        description="Let's collaborate and create something amazing together. I'm always excited to work on new projects and challenges."
         primary={{ label: "Get In Touch", href: "/contact" }}
         secondary={{ label: "View Works", href: "/work" }}
       />

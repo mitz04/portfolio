@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 
-import { navLinks } from "@/lib/nav";
+import { isActivePath, navLinks } from "@/lib/nav";
 
 const Nav = () => {
   const pathname = usePathname();
@@ -12,7 +12,7 @@ const Nav = () => {
   return (
     <nav className="flex items-center gap-1">
       {navLinks.map((link) => {
-        const isActive = link.path === pathname;
+        const isActive = isActivePath(link.path, pathname);
         return (
           <Link
             key={link.path}
