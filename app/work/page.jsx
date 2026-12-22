@@ -1,13 +1,13 @@
 import Image from "next/image";
 
-import CountUp from "@/components/shared/CountUp";
 import CTA from "@/components/shared/CTA";
 import Section from "@/components/shared/Section";
 import SectionHeading from "@/components/shared/SectionHeading";
+import StatGrid from "@/components/shared/StatGrid";
 import CaseGrid from "@/components/work/CaseGrid";
 import Journey from "@/components/work/Journey";
 import ProjectGallery from "@/components/work/ProjectGallery";
-import { caseStudies, workStats } from "@/lib/caseStudies";
+import { caseStudies } from "@/lib/caseStudies";
 import { projects } from "@/lib/projects";
 import { AGENCY, pageMetadata } from "@/lib/site";
 
@@ -50,16 +50,7 @@ const Work = () => (
           className="mx-auto w-full max-w-sm lg:max-w-lg"
         />
       </div>
-      <dl className="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4">
-        {workStats.map((stat) => (
-          <div key={stat.label} className="card flex flex-col-reverse justify-end p-5 md:p-6">
-            <dt className="mt-1 text-sm leading-snug text-white/70">{stat.label}</dt>
-            <dd className="font-display text-3xl font-semibold text-white md:text-4xl">
-              <CountUp value={stat.value} suffix={stat.suffix} />
-            </dd>
-          </div>
-        ))}
-      </dl>
+      <StatGrid className="mt-12" />
     </Section>
 
     <Section id="case-studies">
